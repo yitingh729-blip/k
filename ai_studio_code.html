@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBTI 簡易版測驗</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .question-block {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #fafafa;
+        }
+        .question-block p {
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            color: #34495e;
+        }
+        .question-block label {
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        .question-block label:hover {
+            background-color: #e8f0fe;
+        }
+        .question-block input[type="radio"] {
+            margin-right: 10px;
+            accent-color: #3498db; /* Change radio button color */
+        }
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 30px;
+        }
+        .submit-btn:hover {
+            background-color: #2980b9;
+        }
+        #results {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #e0f2f7;
+            border-radius: 10px;
+            border: 1px solid #a7d9ed;
+            display: none; /* Hidden by default */
+        }
+        #results h3 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        #results p {
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+        #results .final-type {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #e74c3c;
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #fceceb;
+            border-radius: 8px;
+        }
+        .score-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .score-table th, .score-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        .score-table th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>MBTI 簡易版測驗</h1>
+        <p style="text-align: center; font-size: 1.1em; margin-bottom: 30px; color: #555;">誠實地選擇最符合你的選項，來看看你的 MBTI 簡易結果吧！</p>
+
+        <form id="mbti-quiz">
+            <div class="question-block">
+                <p>1. 派對上認識新朋友時：</p>
+                <label><input type="radio" name="q1" value="E" required> A. 主動開始聊天</label>
+                <label><input type="radio" name="q1" value="I"> B. 等別人來找你</label>
+            </div>
+
+            <div class="question-block">
+                <p>2. 做決定時：</p>
+                <label><input type="radio" name="q2" value="S" required> A. 根據實際經驗</label>
+                <label><input type="radio" name="q2" value="N"> B. 依靠直覺</label>
+            </div>
+
+            <div class="question-block">
+                <p>3. 朋友遇到問題時：</p>
+                <label><input type="radio" name="q3" value="T" required> A. 提供實際解決方案</label>
+                <label><input type="radio" name="q3" value="F"> B. 給予情感支持</label>
+            </div>
+
+            <div class="question-block">
+                <p>4. 規劃旅行時：</p>
+                <label><input type="radio" name="q4" value="J" required> A. 提前做好計畫</label>
+                <label><input type="radio" name="q4" value="P"> B. 保持彈性</label>
+            </div>
+
+            <div class="question-block">
+                <p>5. 需要充電時：</p>
+                <label><input type="radio" name="q5" value="E" required> A. 與人聚會、聊天</label>
+                <label><input type="radio" name="q5" value="I"> B. 獨處或做自己的事</label>
+            </div>
+
+            <div class="question-block">
+                <p>6. 學習新知識時：</p>
+                <label><input type="radio" name="q6" value="S" required> A. 喜歡具體實例</label>
+                <label><input type="radio" name="q6" value="N"> B. 喜歡抽象概念</label>
+            </div>
+
+            <div class="question-block">
+                <p>7. 團隊討論中：</p>
+                <label><input type="radio" name="q7" value="T" required> A. 重視邏輯與效率</label>
+                <label><input type="radio" name="q7" value="F"> B. 重視和諧與感受</label>
+            </div>
+
+            <div class="question-block">
+                <p>8. 面對生活任務時：</p>
+                <label><input type="radio" name="q8" value="J" required> A. 按照計畫完成</label>
+                <label><input type="radio" name="q8" value="P"> B. 隨機應變</label>
+            </div>
+
+            <div class="question-block">
+                <p>9. 你覺得自己更像：</p>
+                <label><input type="radio" name="q9" value="E" required> A. 健談、容易結識朋友</label>
+                <label><input type="radio" name="q9" value="I"> B. 安靜、需要時間熟悉別人</label>
+            </div>
+
+            <div class="question-block">
+                <p>10. 處理資訊時：</p>
+                <label><input type="radio" name="q10" value="S" required> A. 依據過去經驗和細節</label>
+                <label><input type="radio" name="q10" value="N"> B. 尋找模式與未來可能性</label>
+            </div>
+
+            <button type="submit" class="submit-btn">查看結果</button>
+        </form>
+
+        <div id="results">
+            <h3>您的 MBTI 簡易測驗結果</h3>
+            <p>以下是您在各個向度的分數：</p>
+            <table class="score-table">
+                <thead>
+                    <tr>
+                        <th>向度</th>
+                        <th>您的分數</th>
+                        <th>您的偏好</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>外向 (E) / 內向 (I)</td>
+                        <td id="score-EI"></td>
+                        <td id="pref-EI"></td>
+                    </tr>
+                    <tr>
+                        <td>實感 (S) / 直覺 (N)</td>
+                        <td id="score-SN"></td>
+                        <td id="pref-SN"></td>
+                    </tr>
+                    <tr>
+                        <td>思考 (T) / 情感 (F)</td>
+                        <td id="score-TF"></td>
+                        <td id="pref-TF"></td>
+                    </tr>
+                    <tr>
+                        <td>判斷 (J) / 知覺 (P)</td>
+                        <td id="score-JP"></td>
+                        <td id="pref-JP"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="final-type" id="final-mbti-type"></div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('mbti-quiz').addEventListener('submit', function(event) {
+            event.preventDefault(); // 阻止表單提交的默認行為
+
+            const answers = {
+                'E': 0, 'I': 0,
+                'S': 0, 'N': 0,
+                'T': 0, 'F': 0,
+                'J': 0, 'P': 0
+            };
+
+            // 收集所有問題的答案
+            const quizForm = event.target;
+            for (let i = 1; i <= 10; i++) {
+                const selected = quizForm.elements[`q${i}`].value;
+                if (selected) {
+                    answers[selected]++;
+                }
+            }
+
+            // 計算每個向度的偏好
+            let type = "";
+
+            // E vs I
+            const prefEI = (answers['E'] >= answers['I']) ? 'E' : 'I';
+            document.getElementById('score-EI').textContent = `E: ${answers['E']} 分, I: ${answers['I']} 分`;
+            document.getElementById('pref-EI').textContent = prefEI === 'E' ? '外向 (E)' : '內向 (I)';
+            type += prefEI;
+
+            // S vs N
+            const prefSN = (answers['S'] >= answers['N']) ? 'S' : 'N';
+            document.getElementById('score-SN').textContent = `S: ${answers['S']} 分, N: ${answers['N']} 分`;
+            document.getElementById('pref-SN').textContent = prefSN === 'S' ? '實感 (S)' : '直覺 (N)';
+            type += prefSN;
+
+            // T vs F
+            const prefTF = (answers['T'] >= answers['F']) ? 'T' : 'F';
+            document.getElementById('score-TF').textContent = `T: ${answers['T']} 分, F: ${answers['F']} 分`;
+            document.getElementById('pref-TF').textContent = prefTF === 'T' ? '思考 (T)' : '情感 (F)';
+            type += prefTF;
+
+            // J vs P
+            const prefJP = (answers['J'] >= answers['P']) ? 'J' : 'P';
+            document.getElementById('score-JP').textContent = `J: ${answers['J']} 分, P: ${answers['P']} 分`;
+            document.getElementById('pref-JP').textContent = prefJP === 'J' ? '判斷 (J)' : '知覺 (P)';
+            type += prefJP;
+
+            document.getElementById('final-mbti-type').textContent = `您的 MBTI 簡易類型是：${type}`;
+            document.getElementById('results').style.display = 'block'; // 顯示結果區塊
+
+            // 平滑滾動到結果
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
